@@ -28,3 +28,14 @@ test('policy stays pure and development builds never enable analytics', () => {
   const config=fs.readFileSync(new URL('../dist/assets/analytics-config.js',import.meta.url),'utf8');
   assert.match(config,/"enabled":false/);assert.doesNotMatch(config,/measurementId/);
 });
+
+test('page identity is enumerated for each event and raw attribution is discarded',()=>{
+ for(const name of ['page_view','service_view','contact_open','language_change','generate_lead']){
+  for(const page of ['home','software']){
+   const payload=eventPayload(name,{language:'en',page,delivery:'accepted',referrer:'private',gclid:'private'});
+   assert.deepEqual(payload?.parameters,{language:'en',page});
+  }
+  const unsafe=eventPayload(name,{language:'en',page:'/en/software-development/?email=private',delivery:'accepted'});
+  assert.doesNotMatch(JSON.stringify(unsafe),/private/);
+ }
+});

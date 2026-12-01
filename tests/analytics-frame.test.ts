@@ -19,8 +19,21 @@ test('Google loads only after a trusted consent message and receives canonical p
  (scripts[0].onload as ()=>void)();assert.equal(replies.length,1);
  dispatch({type:'mac-analytics-event',event:{name:'page_view',parameters:{language:'en',email:'private@example.test',page_location:'https://evil.example/?secret=private'}}});
  dispatch({type:'mac-analytics-event',event:{name:'form_submit',parameters:{language:'en'}}});
+ for(const language of ['es','en']){
+  dispatch({type:'mac-analytics-event',event:{name:'page_view',parameters:{page:'software',language,gclid:'private-ad',page_title:'private-title'}}});
+ }
+ dispatch({type:'mac-analytics-event',event:{name:'contact_open',parameters:{page:'private-page',language:'en',page_location:'https://evil.example/private'}}});
  const commands=window.macAnalyticsLayer.map(value=>Array.from(value as ArrayLike<unknown>));
- const events=commands.filter(command=>command[0]==='event');assert.equal(events.length,1);
+ const events=commands.filter(command=>command[0]==='event');const softwareEvents=events.filter(c=>c[1]==='page_view').slice(1);
+ assert.equal(softwareEvents.length,2);
+ for(const [index,slug] of ['desarrollo-de-software','en/software-development'].entries()){
+  const params=softwareEvents[index][2] as Record<string,unknown>;
+  assert.equal(params.page_location,'https://mactecnologia.com.mx/'+slug+'/');
+  assert.equal(params.page_title,['Desarrollo de software a medida en Chiapas | MAC Tecnolog\u00eda','Custom software development in Chiapas | MAC Tecnolog\u00eda'][index]);
+  assert.equal(params.page_referrer,'');
+ }
+ assert.equal(events.filter(c=>c[1]==='form_submit').length,0);
+ assert.doesNotMatch(JSON.stringify(commands),/private-ad|private-page|private-title/);
  const parameters=events[0][2] as Record<string,unknown>;
  assert.equal(parameters.page_location,'https://mactecnologia.com.mx/en/');assert.equal(parameters.page_referrer,'');
  assert.doesNotMatch(JSON.stringify(commands),/private@example|secret=private|evil\.example/);
