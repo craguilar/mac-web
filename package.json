@@ -22,7 +22,7 @@
     "esbuild": "0.28.2",
     "linkedom": "0.18.12",
     "tsx": "4.23.15",
-    "typescript": "5.9.3",
+    "typescript": "7.0.2",
     "yaml": "2.9.1",
     "@playwright/test": "1.65.1"
   },
