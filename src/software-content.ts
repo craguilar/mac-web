@@ -42,6 +42,16 @@ export const softwareContent={
           "heading": "Mejoras a aplicaciones existentes",
           "body": "No siempre necesitas empezar desde cero. Podemos revisar tu aplicación, identificar oportunidades de mejora y priorizar cambios que ayuden a resolver problemas de uso, rendimiento o mantenimiento.",
           "scope": "Posibles alcances: nuevas funcionalidades, mejora de interfaces y modernización gradual de componentes."
+        },
+        {
+          "heading": "Sistemas de negocio a gran escala",
+          "body": "Diseñamos bases de datos y aplicaciones para operaciones con grandes volúmenes de transacciones y reglas de negocio complejas. Trabajamos contigo para que el sistema refleje cómo fijas precios, reservas inventario o autorizas excepciones.",
+          "scope": "Por ejemplo, podemos diseñar cómo se confirma un pedido cuando dos sucursales intentan reservar la última unidad al mismo tiempo."
+        },
+        {
+          "heading": "Flujos de trabajo y agentes de IA para empresas",
+          "body": "Diseñamos procesos que incorporan inteligencia artificial desde el inicio. Podemos crear un agente que lea una solicitud, consulte las políticas internas y prepare una respuesta para que tu equipo la revise. Tú defines a qué información puede acceder y qué acciones requieren aprobación.",
+          "scope": "Ofrecemos capacitación práctica con tareas de tu equipo para que aprenda a usar los agentes, evaluar sus respuestas y reconocer cuándo intervenir."
         }
       ]
     },
@@ -159,6 +169,16 @@ export const softwareContent={
           "heading": "Improvements to existing applications",
           "body": "You do not always need to start from scratch. We can review your application, identify opportunities for improvement, and prioritize changes that address usability, performance, or maintenance issues.",
           "scope": "Possible scope: new features, interface improvements, and gradual modernization of components."
+        },
+        {
+          "heading": "Large-scale business systems",
+          "body": "We design databases and applications for operations with high transaction volumes and complex business rules. We work with you to model how you set prices, reserve inventory, or approve exceptions.",
+          "scope": "For example, we can design the ordering logic that determines which order to confirm when two branches try to reserve the last item at the same time."
+        },
+        {
+          "heading": "Enterprise AI workflows and agents",
+          "body": "We design workflows around AI from the start. We can build an agent that reads a request, looks up the relevant internal policy, and drafts a response for your team to review. You decide what information it can access and which actions require approval.",
+          "scope": "We offer hands-on training using your team’s own tasks so people can use the agents, evaluate their responses, and recognize when to step in."
         }
       ]
     },

@@ -63,6 +63,18 @@ No siempre necesitas empezar desde cero. Podemos revisar tu aplicación, identif
 
 Posibles alcances: nuevas funcionalidades, mejora de interfaces y modernización gradual de componentes.
 
+**Sistemas de negocio a gran escala**
+
+Diseñamos bases de datos y aplicaciones para operaciones con grandes volúmenes de transacciones y reglas de negocio complejas. Trabajamos contigo para que el sistema refleje cómo fijas precios, reservas inventario o autorizas excepciones.
+
+Por ejemplo, podemos diseñar cómo se confirma un pedido cuando dos sucursales intentan reservar la última unidad al mismo tiempo.
+
+**Flujos de trabajo y agentes de IA para empresas**
+
+Diseñamos procesos que incorporan inteligencia artificial desde el inicio. Podemos crear un agente que lea una solicitud, consulte las políticas internas y prepare una respuesta para que tu equipo la revise. Tú defines a qué información puede acceder y qué acciones requieren aprobación.
+
+Ofrecemos capacitación práctica con tareas de tu equipo para que aprenda a usar los agentes, evaluar sus respuestas y reconocer cuándo intervenir.
+
 ## ¿Qué problema quieres resolver?
 
 Estos son ejemplos de necesidades que podemos explorar contigo; no son proyectos realizados ni casos de éxito.
@@ -149,6 +161,18 @@ Possible scope: API integrations, record synchronization, and automated informat
 You do not always need to start from scratch. We can review your application, identify opportunities for improvement, and prioritize changes that address usability, performance, or maintenance issues.
 
 Possible scope: new features, interface improvements, and gradual modernization of components.
+
+**Large-scale business systems**
+
+We design databases and applications for operations with high transaction volumes and complex business rules. We work with you to model how you set prices, reserve inventory, or approve exceptions.
+
+For example, we can design the ordering logic that determines which order to confirm when two branches try to reserve the last item at the same time.
+
+**Enterprise AI workflows and agents**
+
+We design workflows around AI from the start. We can build an agent that reads a request, looks up the relevant internal policy, and drafts a response for your team to review. You decide what information it can access and which actions require approval.
+
+We offer hands-on training using your team’s own tasks so people can use the agents, evaluate their responses, and recognize when to step in.
 
 ## What problem would you like to solve?
 
