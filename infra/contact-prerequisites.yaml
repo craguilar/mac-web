@@ -58,7 +58,8 @@ Resources:
                 Ref: AWS::AccountId
             ArnEquals:
               aws:SourceArn:
-                Fn::Sub: arn:${AWS::Partition}:amplify:${AWS::Region}:${AWS::AccountId}:apps/${AmplifyAppId}
+                # Amplify supplies the branch ARN when assuming its service role.
+                Fn::Sub: arn:${AWS::Partition}:amplify:${AWS::Region}:${AWS::AccountId}:apps/${AmplifyAppId}/branches/main
       Policies:
       - PolicyName: MacContactDeployment
         PolicyDocument:
@@ -168,6 +169,7 @@ Resources:
           - logs:PutLogEvents
           Resource:
           - Fn::Sub: arn:${AWS::Partition}:logs:${AWS::Region}:${AWS::AccountId}:log-group:/aws/lambda/amplify-${AmplifyAppId}-*
+          - Fn::Sub: arn:${AWS::Partition}:logs:${AWS::Region}:${AWS::AccountId}:log-group:amplify-${AmplifyAppId}-main-*
         - Effect: Allow
           Action:
           - amplify:GetBranch
@@ -267,6 +269,15 @@ Resources:
           Condition:
             StringEquals:
               iam:PassedToService: lambda.amazonaws.com
+        # Nested stacks reuse this execution role; CloudFormation must pass it to itself.
+        - Effect: Allow
+          Action:
+          - iam:PassRole
+          Resource:
+          - Fn::Sub: arn:${AWS::Partition}:iam::${AWS::AccountId}:role/cdk-hnb659fds-cfn-exec-role-${AWS::AccountId}-${AWS::Region}
+          Condition:
+            StringEquals:
+              iam:PassedToService: cloudformation.amazonaws.com
         - Effect: Allow
           Action:
           - logs:CreateLogGroup
@@ -280,6 +291,7 @@ Resources:
           - logs:UntagLogGroup
           Resource:
           - Fn::Sub: arn:${AWS::Partition}:logs:${AWS::Region}:${AWS::AccountId}:log-group:/aws/lambda/amplify-${AmplifyAppId}-*
+          - Fn::Sub: arn:${AWS::Partition}:logs:${AWS::Region}:${AWS::AccountId}:log-group:amplify-${AmplifyAppId}-main-*
         - Effect: Allow
           Action:
           - logs:DescribeLogGroups
