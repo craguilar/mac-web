@@ -13,7 +13,7 @@ export function renderSoftware(language:Language, graphic:string, arrow:string){
  const steps=(items:{heading:string;body:string}[])=>items.map(item=>`<li class="process-step"><h3>${e(item.heading)}</h3><p>${e(item.body)}</p></li>`).join('');
  return `<nav class="breadcrumbs" aria-label="${language==='es'?'Ruta de navegación':'Breadcrumb'}"><a href="${home}">${e(t.home)}</a><span aria-hidden="true">/</span><span aria-current="page">${e(t.breadcrumb)}</span></nav>
  <section class="hero software-hero">
-  <div class="hero-heading"><p class="eyebrow">${e(t.eyebrow)}</p><h1>${e(t.heading)}</h1></div>
+  <div class="hero-heading"><h1>${e(t.heading)}</h1></div>
   <div class="hero-composition"><div class="hero-aside"><div class="hero-lead">${paragraphs(t.intro)}</div>
    <div class="hero-actions">${contactLink(t.primary,'button')}<a class="secondary-link" href="#solutions">${e(t.secondary)}<span aria-hidden="true">↓</span></a></div></div>
    <div class="drawing">${graphic}</div></div>

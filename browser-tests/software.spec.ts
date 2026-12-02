@@ -2,7 +2,7 @@ import {test,expect,devices} from '@playwright/test';
 import {commands,fixture,origin} from './local-fixture.ts';
 
 const paths={es:'/desarrollo-de-software/',en:'/en/software-development/'};
-const names={es:'Software que se adapta a tu negocio.',en:'Software that fits your business.'};
+const names={es:'Software a medida para tu negocio',en:'Custom software for your business'};
 
 for(const language of ['es','en'] as const){
  test(language+': direct entry, refresh, keyboard navigation and responsive layout',async({page},info)=>{

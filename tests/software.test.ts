@@ -7,8 +7,8 @@ const origin='https://mactecnologia.com.mx';
 const paths={es:'/desarrollo-de-software/',en:'/en/software-development/'};
 const home={es:'/',en:'/en/'};
 const expected={
- es:{h1:'Software que se adapta a tu negocio.',title:'Desarrollo de software a medida en Chiapas | MAC Tecnología',description:'Desarrollamos software a medida para empresas en Chiapas: herramientas internas, integración de sistemas y mejoras a aplicaciones existentes. Hablemos.',link:'Conoce nuestro servicio de desarrollo de software',locale:'es_MX'},
- en:{h1:'Software that fits your business.',title:'Custom software development in Chiapas | MAC Tecnología',description:"Custom software for businesses in Chiapas, Mexico: internal tools, system integrations and improvements to existing applications. Let's talk.",link:'Explore our software development service',locale:'en_US'}
+ es:{h1:'Software a medida para tu negocio',title:'Desarrollo de software a medida en Chiapas | MAC Tecnología',description:'Desarrollamos software a medida para empresas en Chiapas: herramientas internas, integración de sistemas y mejoras a aplicaciones existentes. Hablemos.',link:'Conoce nuestro servicio de desarrollo de software',locale:'es_MX'},
+ en:{h1:'Custom software for your business',title:'Custom software development in Chiapas | MAC Tecnología',description:"Custom software for businesses in Chiapas, Mexico: internal tools, system integrations and improvements to existing applications. Let's talk.",link:'Explore our software development service',locale:'en_US'}
 };
 const specification=fs.readFileSync(new URL('../docs/software-services-spec.md',import.meta.url),'utf8');
 const artifact=(path:string)=>new URL('../dist'+path,import.meta.url);
@@ -43,7 +43,7 @@ for(const lang of ['es','en'] as const){
     assert.ok(link,label+' → '+target);
     if(target==='#contact')assert.equal(link.getAttribute('data-service'),'build');
    }else{
-    for(const part of text.replace('**Hero eyebrow:** ','').split('**').filter(v=>v.trim()))
+    for(const part of text.split('**').filter(v=>v.trim()))
      assert.ok(body.includes(compact(part)),'Missing approved copy: '+part);
    }
   }

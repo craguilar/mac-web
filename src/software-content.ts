@@ -18,10 +18,9 @@ export const softwareContent={
     "home": "Inicio",
     "breadcrumb": "Desarrollo de software",
     "eyebrow": "Desarrollo de software a medida",
-    "heading": "Software que se adapta a tu negocio.",
+    "heading": "Software a medida para tu negocio",
     "intro": [
-      "Creamos herramientas para empresas, integramos sistemas y mejoramos aplicaciones existentes. Empezamos por entender cómo trabajas, qué necesitas resolver y cuál es el siguiente paso que tiene sentido para tu negocio.",
-      "Somos MAC Tecnología, una pequeña empresa 100% chiapaneca. Trabajamos contigo por etapas, con prioridades claras y una visión práctica de la tecnología."
+      "Creamos herramientas internas, conectamos tus sistemas y mejoramos las aplicaciones que ya usas."
     ],
     "primary": "Hablemos de tu proyecto",
     "secondary": "Qué podemos desarrollar",
@@ -145,10 +144,9 @@ export const softwareContent={
     "home": "Home",
     "breadcrumb": "Software development",
     "eyebrow": "Custom software development",
-    "heading": "Software that fits your business.",
+    "heading": "Custom software for your business",
     "intro": [
-      "We build tools for businesses, connect systems, and improve existing applications. We start by understanding how you work, what you need to solve, and what the next useful step looks like for your business.",
-      "We are MAC Tecnología, a small company proudly rooted in Chiapas, Mexico. We work with you in manageable stages, with clear priorities and a practical approach to technology."
+      "We build internal tools, connect your systems, and improve the applications you already use."
     ],
     "primary": "Let's talk about your project",
     "secondary": "What we can build",

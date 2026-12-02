@@ -31,13 +31,9 @@ Use existing shared contact form, validation messages, provider/privacy notice, 
 
 **Breadcrumb:** Inicio / Desarrollo de software
 
-**Hero eyebrow:** Desarrollo de software a medida
+# Software a medida para tu negocio
 
-# Software que se adapta a tu negocio.
-
-Creamos herramientas para empresas, integramos sistemas y mejoramos aplicaciones existentes. Empezamos por entender cómo trabajas, qué necesitas resolver y cuál es el siguiente paso que tiene sentido para tu negocio.
-
-Somos MAC Tecnología, una pequeña empresa 100% chiapaneca. Trabajamos contigo por etapas, con prioridades claras y una visión práctica de la tecnología.
+Creamos herramientas internas, conectamos tus sistemas y mejoramos las aplicaciones que ya usas.
 
 Primary CTA: **Hablemos de tu proyecto** → `#contact`, `data-service="build"`.
 
@@ -130,13 +126,9 @@ Related link: **Explora nuestros servicios de consultoría** → `/#services`.
 
 **Breadcrumb:** Home / Software development
 
-**Hero eyebrow:** Custom software development
+# Custom software for your business
 
-# Software that fits your business.
-
-We build tools for businesses, connect systems, and improve existing applications. We start by understanding how you work, what you need to solve, and what the next useful step looks like for your business.
-
-We are MAC Tecnología, a small company proudly rooted in Chiapas, Mexico. We work with you in manageable stages, with clear priorities and a practical approach to technology.
+We build internal tools, connect your systems, and improve the applications you already use.
 
 Primary CTA: **Let's talk about your project** → `#contact`, `data-service="build"`.
 
