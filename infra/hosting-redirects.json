@@ -9,5 +9,9 @@
  {"source":"/es","target":"/","status":"301"},
  {"source":"/es/","target":"/","status":"301"},
  {"source":"/en","target":"/en/","status":"301"},
+ {"source":"/desarrollo-de-software","target":"/desarrollo-de-software/","status":"301"},
+ {"source":"/desarrollo-de-software/index.html","target":"/desarrollo-de-software/","status":"301"},
+ {"source":"/en/software-development","target":"/en/software-development/","status":"301"},
+ {"source":"/en/software-development/index.html","target":"/en/software-development/","status":"301"},
  {"source":"/<*>","target":"/404.html","status":"404-200"}
 ]

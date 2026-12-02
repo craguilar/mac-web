@@ -31,11 +31,11 @@ button{border-radius:0}
 .site{max-width:1800px;margin:auto;background:var(--paper);color:var(--ink);container-name:site;container-type:inline-size}
 .site-header{display:flex;justify-content:space-between;align-items:center;gap:25px;padding:28px 6%;border-bottom:1px solid var(--line)}
 .brand{display:flex;gap:13px;align-items:center;max-width:270px;font-size:15px;letter-spacing:-.3px}
-.site nav{display:flex;gap:28px;align-items:center}
-.site nav a{font-size:12px;display:flex;gap:14px;align-items:center;min-height:44px;border-bottom:1px solid transparent}
-.site nav a:hover{border-color:var(--ink)}
-.site nav a:last-child{border-bottom-color:var(--ink)}
-.site nav .arrow{width:16px;height:16px}
+.site-header nav{display:flex;gap:28px;align-items:center}
+.site-header nav a{font-size:12px;display:flex;gap:14px;align-items:center;min-height:44px;border-bottom:1px solid transparent}
+.site-header nav a:hover{border-color:var(--ink)}
+.site-header nav a:last-child{border-bottom-color:var(--ink)}
+.site-header nav .arrow{width:16px;height:16px}
 .menu-toggle{display:none}
 .hero{padding:70px 6% 0}
 .hero h1{font:clamp(58px,6.8cqw,112px)/1.03 Grotesk,Arial,sans-serif;letter-spacing:-.055em}
@@ -169,7 +169,7 @@ dialog .button{color:#f3f3e9;background:#263e33;--ink:#263e33}
 .brand-caption{display:block;font:9px Mono,monospace;color:#6e7b67;margin-top:5px;letter-spacing:.5px;text-transform:uppercase}
 @container site (max-width:1000px){.hero h1{font-size:65px}
 .section{padding-top:75px;padding-bottom:75px;gap:6%}
-.site nav{gap:18px}
+.site-header nav{gap:18px}
 .hero-lead{font-size:15px}
 .monolith .hero h1{font-size:78px}
 .monolith .drawing{margin-top:0}
@@ -185,10 +185,10 @@ dialog .button{color:#f3f3e9;background:#263e33;--ink:#263e33}
 .menu-toggle{display:flex;align-items:center;gap:12px;border:0;background:none;font-size:11px;padding:10px 0;min-height:44px}
 .menu-toggle i{width:18px;height:9px;border-top:1px solid currentColor;border-bottom:1px solid currentColor}
 .menu-toggle[aria-expanded=true] i{transform:rotate(45deg);height:0;border-bottom:0}
-.site nav{display:none;flex-basis:100%;align-items:stretch;flex-direction:column;gap:0;padding-top:12px;border-top:1px solid var(--line)}
-.site nav.open{display:flex}
-.site nav a{padding:10px 0;min-height:46px;font-size:14px}
-.site nav a:last-child{border-bottom:0}
+.site-header nav{display:none;flex-basis:100%;align-items:stretch;flex-direction:column;gap:0;padding-top:12px;border-top:1px solid var(--line)}
+.site-header nav.open{display:flex}
+.site-header nav a{padding:10px 0;min-height:46px;font-size:14px}
+.site-header nav a:last-child{border-bottom:0}
 .hero{padding:35px 6% 0}
 .hero .eyebrow{margin-bottom:24px;font-size:9px}
 .hero h1{font-size:clamp(40px,10.6cqw,64px);line-height:1.06}
@@ -305,7 +305,7 @@ dialog dt{font-size:11px;line-height:1.7}
 dialog dd{font-size:16px;line-height:1.7}
 .site-footer a{min-height:44px}
 .site-footer p{font-size:11px;line-height:1.7}
-.site nav a{font-size:13px}
+.site-header nav a{font-size:13px}
 .button{font-size:13px}
 @container site (max-width:680px){.monolith .hero{padding-top:30px}
 .monolith .hero h1{font-size:clamp(40px,11.5cqw,68px)}
@@ -379,11 +379,11 @@ body{background:#e9e7df}
 .language :is(button,a){font:12px Studio,sans-serif;border-radius:99px;min-height:38px;min-width:42px}
 .language :is(button[aria-pressed=true],a[aria-current=page]){background:#28392e}
 .monolith .site-header{border:0;padding:26px 6% 20px}
-.site nav a{border:0!important;padding:9px 15px;border-radius:99px;gap:10px}
-.site nav{gap:8px}
-.site nav a:hover{background:#d9ded0}
-.site nav a:last-child{background:#d6dccc}
-.site nav a:last-child:hover{background:#c6d0bd}
+.site-header nav a{border:0!important;padding:9px 15px;border-radius:99px;gap:10px}
+.site-header nav{gap:8px}
+.site-header nav a:hover{background:#d9ded0}
+.site-header nav a:last-child{background:#d6dccc}
+.site-header nav a:last-child:hover{background:#c6d0bd}
 .brand-symbol{stroke-width:1.1}
 .monolith .hero{padding-top:46px}
 .monolith .hero-heading .eyebrow{font-size:13px;letter-spacing:.015em;margin-bottom:25px}
@@ -473,7 +473,7 @@ dialog .dialog-close:hover{background:#dfe3d5}
 .mobile-contact .button{border-radius:99px}
 .mobile-contact>span{font:11px/1.4 Studio,sans-serif;text-transform:none}
 .menu-toggle{border-radius:99px;padding:10px 13px;background:#d6dccc}
-.site nav.open{border:0}
+.site-header nav.open{border:0}
 @container site (max-width:1000px){.monolith .hero h1{font-size:clamp(58px,7.5cqw,85px)}
 .monolith .hero-lead{font-size:17px}
 .monolith .drawing{margin-top:0}
@@ -486,9 +486,9 @@ dialog .dialog-close:hover{background:#dfe3d5}
 @container site (max-width:680px){.monolith .site-header{padding-top:16px;padding-bottom:16px}
 .monolith .brand{font-size:15px;max-width:calc(100% - 100px)}
 .menu-toggle{font-size:12px;gap:10px;padding:10px 13px;min-height:44px}
-.site nav.open{padding-top:8px}
-.site nav a{border:0!important;font-size:15px;padding:13px 16px;min-height:48px}
-.site nav a:last-child{align-self:start;margin-top:8px;min-width:150px}
+.site-header nav.open{padding-top:8px}
+.site-header nav a{border:0!important;font-size:15px;padding:13px 16px;min-height:48px}
+.site-header nav a:last-child{align-self:start;margin-top:8px;min-width:150px}
 .monolith .hero{padding-top:30px}
 .monolith .hero-heading .eyebrow{font-size:12px;margin-bottom:22px}
 .monolith .hero h1{font-size:clamp(40px,11cqw,70px);line-height:1.1;letter-spacing:-.045em}
@@ -732,3 +732,25 @@ button:disabled{cursor:wait;opacity:.65}
 .analytics-preferences{font:inherit;font-size:12px;background:none;border:0;color:inherit;text-decoration:underline;text-underline-offset:4px;min-height:44px;padding:10px}.analytics-preferences[hidden]{display:none}
 .consent-panel{position:fixed;z-index:100;right:20px;bottom:20px;width:min(470px,calc(100% - 40px));max-height:70dvh;overflow:auto;padding:24px;background:#fffaf2;color:#253b30;border:1px solid #8b9d86;border-radius:18px;box-shadow:0 8px 36px #253b3026}.consent-panel[hidden]{display:none}.consent-panel h2{font-size:22px;line-height:1.3;margin-bottom:12px}.consent-panel p{font-size:14px;line-height:1.6;margin-bottom:12px}.consent-actions{display:flex;gap:10px;flex-wrap:wrap}.consent-actions button{flex:1;min-width:150px;min-height:48px;padding:10px 14px;border:1px solid #52644e;border-radius:8px;background:#e4e8da;color:#253b30;font-size:14px}.consent-actions button:hover{background:#d5dfcb}.consent-actions [data-consent-close]{background:none;flex-basis:100%}
 @media(max-width:500px){.consent-panel{right:12px;bottom:12px;width:calc(100% - 24px);padding:20px}.consent-actions{flex-direction:column}.site-footer{flex-wrap:wrap;gap:12px}}
+
+.software-page{--muted:#52604f}
+/* Static documents keep all primary links usable until the menu is bound. */
+.software-page .menu-toggle:disabled{display:none}
+.software-page .site-header:has(.menu-toggle:disabled) nav{display:flex}
+.software-page .breadcrumbs{display:flex;align-items:center;flex-wrap:wrap;gap:0 10px;padding:14px 6% 0;color:var(--ink);font-size:13px}
+.breadcrumbs a,.software-page .service-action,.software-link{display:inline-flex;align-items:center;min-height:44px}
+.breadcrumbs a{text-decoration:underline;text-underline-offset:4px}
+.software-page .hero-lead{max-width:52ch}
+.software-page .hero-lead p+p{margin-top:1em}
+.software-page .section-label>p,.software-scope,.software-examples li,.software-faq p{line-height:1.7}
+.software-page .section-label>p{margin-top:1.25rem}
+.software-examples{background:#e6e9df}
+.software-examples ul{padding-left:1.35rem}
+.software-examples li+li{margin-top:1rem}
+.software-page .service-action{gap:10px;margin-top:1rem;text-decoration:underline;text-underline-offset:4px}
+.service-detail .software-link{display:flex;width:fit-content;max-width:100%;margin-top:8px}
+.software-steps{list-style:none;padding:0}
+.software-faq details{border-top:1px solid var(--line)}
+.software-faq details:last-child{border-bottom:1px solid var(--line)}
+.software-faq summary{cursor:pointer;padding:18px 0;font-size:1.1rem;font-weight:600;line-height:1.4}
+.software-faq p{padding-bottom:20px}

@@ -13,6 +13,10 @@ El sitio corporativo de MAC Tecnología se dirige a empresas del sur de México 
 | Alojamiento | **AWS Amplify Hosting** es la plataforma elegida. Se evaluaron Cloudflare y el alojamiento directo en S3. El único entorno alojado es producción, desde `main`. |
 | Dominio | `mactecnologia.com.mx` es el host canónico HTTPS; `www.mactecnologia.com.mx` redirige con 301 y conserva la ruta. |
 
+## Página de desarrollo de software
+
+La entrega local incorpora `/desarrollo-de-software/` y `/en/software-development/` con un enlace desde la primera oferta de cada portada. El responsable de MAC debe aprobar los alcances, entregables y textos antes de publicar. La [especificación de servicios](software-services-spec.md) recoge ambas versiones. La [guía de SEO y analítica](seo-analytics.md) describe el orden de publicación y las comprobaciones en Amplify, Search Console y GA4.
+
 ## Base de implementación
 
 Estado de referencia del 16 de noviembre de 2026. Los resultados de pruebas corresponden a las revisiones indicadas.

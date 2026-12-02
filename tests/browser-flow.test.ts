@@ -9,7 +9,7 @@ const bundle=fs.readFileSync(new URL('../dist/assets/app.js',import.meta.url),'u
 const tick=()=>new Promise(resolve=>setTimeout(resolve,0));
 
 function fixture({enabled=true,saved=new Map<string,string>(),pathname='/'}={}){
- const dom=parseHTML(renderDocument(pathname==='/en/'?'en':'es'));
+ const dom=parseHTML(renderDocument(pathname.startsWith('/en/')?'en':'es',pathname.includes('software')?'software':'home'));
  const document=dom.document as unknown as Document;
  const cookies=new Map<string,string>();
  Object.defineProperty(document,'cookie',{configurable:true,get(){return [...cookies].map(([name,value])=>`${name}=${value}`).join('; ');},set(value:string){const [name,content]=value.split(';')[0].split('=');if(value.includes('Max-Age=0'))cookies.delete(name);else cookies.set(name,content);}});
@@ -111,4 +111,27 @@ test('analytics transport failure cannot hide accepted contact feedback or retai
  assert.match(f.document.querySelector('.send-feedback')!.textContent??'',/Gracias/);
  assert.equal((f.document.querySelector('[name="message"]') as HTMLTextAreaElement).value,'');
  assert.equal(f.document.querySelector('iframe'),null);
+});
+
+test('a pending software inquiry keeps its locale and draft, and attributes only one accepted lead',async()=>{
+ const f=fixture({pathname:'/en/software-development/'});await tick();
+ f.click('[data-consent="granted"]');f.ready();f.fill();
+ let finish!:()=>void;
+ f.respond(()=>new Promise(resolve=>{finish=()=>resolve({ok:true,status:200,json:async()=>({ok:true})});}));
+ f.submit();f.submit();f.click('[data-lang="es"]');
+ assert.equal(f.location.pathname,'/en/software-development/');
+ assert.equal(f.requests.length,1);assert.equal(f.requests[0].topic,'build');
+ assert.equal(f.document.querySelector('form')!.getAttribute('aria-busy'),'true');
+ assert.equal(f.messages.filter(m=>m.event?.name==='generate_lead').length,0);
+ finish();await tick();
+ const leads=f.messages.filter(m=>m.event?.name==='generate_lead');
+ assert.equal(leads.length,1);assert.deepEqual({...leads[0].event?.parameters},{language:'en',page:'software'});
+ assert.doesNotMatch(JSON.stringify(f.messages),/Private|private@example|verified-token/);
+});
+
+test('unknown paths with a language override are left alone even when the app bundle is loaded',()=>{
+ const f=fixture({pathname:'/missing/?lang=en&'});
+ assert.equal(f.location.pathname,'/missing/');assert.equal(f.location.searchParams.get('lang'),'en');
+ assert.equal(f.document.querySelector('iframe'),null);
+ assert.equal(f.messages.length,0);
 });

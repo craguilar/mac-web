@@ -20,6 +20,8 @@ python3 -m http.server 8000 --directory dist
 
 Abrir `http://localhost:8000/` para español o `http://localhost:8000/en/` para inglés. Los enlaces antiguos `?lang=es` / `?lang=en` se reconocen; en Amplify se redirigen a las rutas canónicas. Servir `dist/` desde la raíz: navegación, sitemap y analítica utilizan esas rutas.
 
+La primera oferta de la portada enlaza a `/desarrollo-de-software/` o `/en/software-development/`. Ambas páginas incluyen la oferta completa y el mismo formulario de contacto. Al cambiar de idioma se conserva la página y el borrador.
+
 ## SEO y analítica opcional
 
 El build genera HTML completo ES/EN, canonical/hreflang, metadatos e imágenes sociales, sitemap y robots. La [guía de SEO y analítica](docs/seo-analytics.md) documenta redirects, configuración GA4, validación y un borrador de campaña. Analytics permanece desactivado hasta configurar `GA4_MEASUREMENT_ID` y `GA4_ENABLED=true` en Amplify. Al activarlo, Google se carga únicamente después del consentimiento y puede desactivarse desde preferencias. La configuración de una campaña Ads y su atribución requieren trabajo y aprobación propios.
@@ -33,6 +35,7 @@ npm ci
 npm run check
 npm test
 npm run build
+npm run test:browser -- browser-tests/contact.spec.ts browser-tests/software.spec.ts
 ```
 
 `npm test` compila la interfaz y verifica interfaz, licencias, validación compartida, envío con SES simulado, fallos, timeout y la infraestructura sintetizada de la API. `npm run check` valida los tipos de `src/`, `amplify/`, `scripts/` y las pruebas de Node. Los scripts y las pruebas se ejecutan con `tsx`; el control de rama anterior a `npm ci` utiliza el soporte nativo de TypeScript de Node 24. `npm run build` genera `dist/` sin desplegar; `npm run build -- --amplify` exige los outputs del backend y publica únicamente la URL del endpoint y la clave pública de Turnstile. No incluye los outputs completos, secretos, destinatario, fuentes TypeScript ni mapas de código en `dist/`. Estas pruebas no sustituyen comprobar la recepción real en el buzón.
