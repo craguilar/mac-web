@@ -24,7 +24,7 @@
     "tsx": "4.23.15",
     "typescript": "7.0.2",
     "yaml": "2.9.1",
-    "@playwright/test": "1.65.1"
+    "@playwright/test": "1.65.2"
   },
   "dependencies": {
     "@aws-sdk/client-sesv2": "3.1179.0"
