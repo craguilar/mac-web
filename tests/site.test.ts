@@ -19,8 +19,17 @@ test('both languages retain brand, service structure and approved About copy', (
     assert.equal(consultingExtra[lang].deliverables.length, 3);
   }
   assert.equal(content.es.aboutParagraphs.join(' '), 'Somos una pequeña empresa 100% chiapaneca apasionada por crear tecnología útil. Nos gusta conocer de cerca a las personas y los negocios con los que trabajamos, entender sus retos y encontrar soluciones que realmente les sirvan. Combinamos nuestra experiencia en proyectos de distintas escalas y con equipos internacionales con una forma de trabajar cercana, clara y práctica.');
-  assert.match(app, /Buenas ideas\./);
-  assert.match(app, /Tecnología que las hace realidad\./);
+});
+test('both homepages lead with a business outcome and link to contact and services', () => {
+  for (const [file,offer,outcome,action,secondary] of [
+    ['index.html','Software a medida.','Menos trabajo manual.','Hablemos de tu proyecto','Explora nuestros servicios'],
+    ['en/index.html','Custom software.','Less manual work.','Let’s talk about your project','Explore our services']
+  ] as const) {
+    const hero=fs.readFileSync(path.join(dist,file),'utf8').split('</section>')[0];
+    assert.ok(hero.includes(`<h1><span>${offer}</span><span>${outcome}</span></h1>`));
+    assert.ok(hero.includes(`href="#contact">${action}`));
+    assert.ok(hero.includes(`href="#services">${secondary}`));
+  }
 });
 test('HTML and CSS resource links are local, portable and present', () => {
   const refs = ['index.html','en/index.html'].flatMap(file=>[...fs.readFileSync(path.join(dist,file),'utf8').matchAll(/<(?:script|link)\b[^>]*(?:src|href)="([^"#]+)"/g)].filter(m=>!m[1].startsWith('https:')).map(m=>[path.dirname(path.join(dist,file)),m[1]]));

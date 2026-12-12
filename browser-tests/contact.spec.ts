@@ -11,6 +11,17 @@ test.afterEach(async({page},testInfo)=>{
  }
 });
 for(const language of ['es','en'] as const){
+ test(`${language}: first visit leaves the main contact action visible on small phones`,async({page})=>{
+  await fixture(page);
+  await page.goto(origin+(language==='en'?'/en/':'/'));
+  await page.evaluate(async()=>{await document.fonts.ready;});
+  for(const [width,height] of [[320,640],[375,667],[390,844]] as const){
+   await page.setViewportSize({width,height});
+   const action=await page.locator('.hero a[href="#contact"]').boundingBox();
+   const panel=await page.locator('.consent-panel').boundingBox();
+   expect(action!.y+action!.height).toBeLessThanOrEqual(panel!.y);
+  }
+ });
  test(`${language}: mobile form, consent, failed delivery and a single accepted lead`,async({page},testInfo)=>{
   const f=await fixture(page);
   await page.goto(origin+(language==='en'?'/en/':'/')+'?private=never-track');
@@ -46,7 +57,7 @@ for(const language of ['es','en'] as const){
   expect(f.unexpected).toEqual([]);expect(f.errors).toEqual([]);
   // WebKit's screenshot helper injects a style; capture only after CSP assertions.
   await page.goto(origin+(language==='en'?'/en/':'/'));
-  await page.evaluate(()=>document.fonts.ready);
+  await page.evaluate(async()=>{await document.fonts.ready;});
   const viewport=page.viewportSize()!;
   await page.locator('.hero').screenshot({path:testInfo.outputPath('mobile-hero.png')});
   await page.setViewportSize({width:320,height:viewport.height});

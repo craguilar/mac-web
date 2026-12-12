@@ -91,7 +91,13 @@ function bindLanguage(){
   event.preventDefault();const next=link.dataset.lang;if(sending||next===lang||(next!=='es'&&next!=='en'))return;
   lang=next;const url=new URL(location.href);url.pathname=languagePath(lang,page);url.searchParams.delete('lang');history.replaceState(null,'',url);
   analytics.track('language_change',{language:lang,page});render();analytics.track('page_view',{language:lang,page});
-  find<HTMLAnchorElement>('[data-lang='+lang+']',root).focus({preventScroll:true});
+  if(url.hash==='#contact'){
+   const contact=find<HTMLElement>('#contact',root);
+   contact.focus({preventScroll:true});
+   contact.scrollIntoView?.({behavior:'instant',block:'start'});
+  }else{
+   find<HTMLAnchorElement>('[data-lang='+lang+']',root).focus({preventScroll:true});
+  }
  }));
 }
 function normalizeUrl(){

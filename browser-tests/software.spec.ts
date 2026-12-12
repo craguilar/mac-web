@@ -58,7 +58,8 @@ test('software locale switch keeps the draft, explicit topic choice, hash and ho
  await page.locator('[data-lang="es"]').click();
  await expect(page).toHaveURL(origin+paths.es+'#contact');
  await expect(details).not.toHaveAttribute('open','');
- await expect(page.locator('[data-lang="es"]')).toBeFocused();
+ await expect(page.locator('#contact')).toBeFocused();
+ await expect(page.locator('#contact-title')).toBeInViewport();
  await details.locator('summary').click();
  await topic.selectOption('architecture');
  await page.locator('[data-lang="en"]').click();
