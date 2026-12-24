@@ -15,13 +15,13 @@
   "devDependencies": {
     "@aws-amplify/backend": "1.25.1",
     "@aws-amplify/backend-cli": "1.10.1",
-    "@types/aws-lambda": "8.10.165",
+    "@types/aws-lambda": "8.10.166",
     "@types/node": "26.6.12",
     "aws-cdk-lib": "2.278.0",
     "constructs": "10.8.1",
     "esbuild": "0.28.2",
     "linkedom": "0.18.15",
-    "tsx": "4.23.15",
+    "tsx": "4.23.16",
     "typescript": "7.0.2",
     "yaml": "2.9.1",
     "@playwright/test": "1.65.1"
